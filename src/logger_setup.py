@@ -32,8 +32,11 @@ def setup_logger():
             datefmt='%Y-%m-%d %H:%M:%S'
         )
 
-        # 1. Create the 'logs' folder in the project root
-        root_dir = os.path.dirname(os.path.dirname(__file__))
+        # 1. Create the 'logs' folder in the project root (or next to the .exe)
+        if getattr(sys, "frozen", False):
+            root_dir = os.path.dirname(sys.executable)
+        else:
+            root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         logs_dir = os.path.join(root_dir, "logs")
         os.makedirs(logs_dir, exist_ok=True)
 
